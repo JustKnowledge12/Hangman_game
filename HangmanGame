@@ -1,0 +1,33 @@
+import random
+print("welcome to the hangman game")
+
+words=["hacker","bounty","random","Nungtu"]
+secret_word=random.choice(words)
+print(secret_word);
+print("You get 5 guesses");
+display_word=[];
+
+for letter in secret_word:
+    display_word+="_";
+print(display_word)
+num=0
+game_over=False;
+while not game_over:
+    guess=input("Guess a letter").lower()
+    for position in range(len(secret_word)):
+        letter=secret_word[position]
+        if letter ==guess:
+            display_word[position]=letter;
+            
+    if guess not in secret_word:
+            num+=1;
+            guesses_left=5 - num;
+            print(f"you have only {guesses_left} left")
+            if num>=5:
+                print("you lose")
+                game_over=True;
+    
+    
+    if "_" not in display_word:
+        print("you win")
+        game_over=True;
